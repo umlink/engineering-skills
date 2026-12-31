@@ -1,0 +1,16 @@
+---
+name: eng-verify
+description: Verify a fix, investigate a reproducible defect, or validate a release or performance claim with execution evidence (缺陷复现、修复验收、性能验证). Skip routine edits and general code review.
+---
+
+# Check what the user will observe
+
+Translate the claim into an observable pass condition and a failure witness. Match the original boundary, input, environment and concurrency level. A mocked handler does not exercise a multi-instance retry. State what a cheaper proxy can establish if the real surface is unavailable.
+
+For a defect, capture the failing behavior before editing if feasible. If already fixed, use a safe isolated baseline or a negative control. Never reset a user's worktree to recover a failure. Trace the mechanism before changing code. Only fix when authorized. In verification-only work preserve the implementation.
+
+Use the smallest check that distinguishes a genuine fix from a false pass. Repeat it against the candidate. A request for exactly one write must check the persisted count and successful response, since dropping all requests also prevents duplicates. For performance, hold input, warm-up and environment constant, report sample size and spread, and check for shifted costs.
+
+Use disposable fixtures. A verification request does not authorize a deployment, production traffic, or writes to shared data. If a check is blocked, try independent safe checks and name the missing evidence.
+
+Report in the user's language. For each material claim give the actual observation, a reproducible command or steps, and a verdict of passed, failed, or unverified. Redact secrets. Distinguish an observed pass from evidence that the change caused it. Do not infer production readiness from local checks.
