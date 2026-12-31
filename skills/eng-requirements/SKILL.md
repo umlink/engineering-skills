@@ -1,8 +1,12 @@
 ---
 name: eng-requirements
-description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Make a task deeper, not bigger, then rewrite the prompt."
+description: "Use to clarify or restate a requirement, or deepen an ambiguous or non-trivial request without expanding its scope."
 disable-model-invocation: false
 ---
+
+## Standalone use (local adaptation)
+
+Restate the goal when requested or clarification is needed. Use the sharpening questions only when the request needs deeper framing or the user asks for it. A restatement alone does not require rewriting the prompt. For an implementation request, continue with the authorized task after clarifying; for analysis-only requests, do not implement. Resolve material product or preference choices with the user.
 
 Restate in your own words what you think the user's goals are and what problem they're trying to solve.
 

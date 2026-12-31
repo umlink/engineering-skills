@@ -1,8 +1,12 @@
 ---
 name: eng-build
-description: "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
+description: "Use for implementation, refactoring, architectural design, or bug fixes that require engineering judgment: data structures, boundaries, root causes, retries, or concurrent state."
 disable-model-invocation: false
 ---
+
+## Standalone use (local adaptation)
+
+Apply only the principles relevant to the task. For small or mechanical changes, use the existing design. In retryable operations distinguish repeated attempts from distinct business requests; use type-system techniques only where they fit the language. Preserve external compatibility contracts. For bugs, reproduce before the fix when feasible and rerun the same check afterward; prefer the closest useful check over forced test infrastructure. Commit only when authorized.
 
 **Core**
 
@@ -12,6 +16,19 @@ disable-model-invocation: false
 - **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
+
+# Architect
+
+Before writing code for a non-trivial change, trace the affected systems. For a meaningful unresolved design choice, sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+
+# Fix Root Causes
+
+Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+
+- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
+- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
+- Fix the pattern, not the instance. Find every place with the same fault.
+- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
 
 # Model the Domain
 
@@ -39,11 +56,11 @@ Make the compiler reject impossible states, mismatched primitives, and unhandled
 
 # Make Operations Idempotent
 
-Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
+Design retryable state-changing operations to converge to the correct state however many times it runs and wherever the previous run stopped.
 
 Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference.
 
-Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
+Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. For file writes where atomic replacement is appropriate, write to a temporary path and rename it into place.
 
 The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.
 

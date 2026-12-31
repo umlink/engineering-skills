@@ -1,6 +1,6 @@
 # Engineering Skills
 
-为 Claude Code 和 Codex 整理的 [Lauren Tan · pstack 0.15.51](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) 英文原文选段。保留本仓库的七个 `eng-*` 安装名。技能描述与正文可逐段对照[上游文件和行号](SOURCES.md)。
+为 Claude Code 和 Codex 整理的 [Lauren Tan · pstack 0.15.51](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) 英文原文选段。保留本仓库的七个 `eng-*` 安装名。原文选段与必要的独立运行适配均在[来源索引](SOURCES.md)中标记。
 
 [English](README.en.md) · [变更对照与验证](tests/scenarios.md) · [上游 MIT](skills/eng-correct/LICENSE) · [本仓库 MIT](LICENSE)
 
@@ -8,17 +8,17 @@
 
 | 安装名 | pstack 原文 | 适用范围 |
 |---|---|---|
-| [eng-requirements](skills/eng-requirements/SKILL.md) | in-your-own-words · sharpen | 复述目标和问题，深化并改写请求 |
+| [eng-requirements](skills/eng-requirements/SKILL.md) | in-your-own-words · sharpen | 按需复述目标、澄清或深化请求 |
 | [eng-criteria](skills/eng-criteria/SKILL.md) | Word the prompt · Phase A: Frame | 明确完成条件、证据、约束与范围 |
 | [eng-decide](skills/eng-decide/SKILL.md) | Exhaust the Design Space · Prototype | 对没有先例的设计选择，用临时原型比较方案 |
-| [eng-build](skills/eng-build/SKILL.md) | Core · Model the Domain · Boundary Discipline · Type System Discipline 等 | 数据建模、边界、幂等性、迁移和分步验证 |
+| [eng-build](skills/eng-build/SKILL.md) | Core · Architect · Fix Root Causes · Model the Domain 等 | 架构、根因修复、数据建模、边界、幂等性和分步验证 |
 | [eng-review](skills/eng-review/SKILL.md) | Interrogate · in-your-own-words | 运行并复核问题，只报告有运行证据的发现，不修复 |
 | [eng-verify](skills/eng-verify/SKILL.md) | Prove It Works · Test Behavior, Not Implementation · Explain the Number | 核对真实产物，复验原始场景，检查测量数据 |
 | [eng-correct](skills/eng-correct/SKILL.md) | Correct | 从真实重复错误出发，按原文顺序落实约束并回放 |
 
-**调用方式**　前六个技能可由 Claude Code 和 Codex 按任务自动选择，也可手动指定。只有 `eng-correct` 需要手动调用。原文中的 `Correct` 包含修改代码、按错误类别提交、运行 CI 和维护指令文件中的规则表。调用前请确认任务范围。安装本身只复制文件并管理锁文件。
+**调用方式**　前六个技能可由 Claude Code 和 Codex 按任务自动选择，也可手动指定。只有 `eng-correct` 需要手动调用。原文中的 `Correct` 包含修改代码、按错误类别提交、运行 CI 和维护指令文件中的规则表。手动调用不扩大任务授权；修改、提交和推送均以当前任务授权为准。安装本身只复制文件并管理锁文件。
 
-精简版由本仓库从七个入口中选出 `eng-criteria`、`eng-decide` 和 `eng-verify`。该版本的上游没有名为 `design-principles`、`project-goals`、`empirical-research` 的技能。选段保留上游对 `Feature`、`architect`、`arena` 和 `control` 等的引用，安装包不附带完整的 Cursor 工作流、模型调度或这些外部工具。
+精简版由本仓库从七个入口中选出 `eng-criteria`、`eng-decide` 和 `eng-verify`。该版本的上游没有名为 `design-principles`、`project-goals`、`empirical-research` 的技能。每个技能均可独立使用；本地适配消除对未打包的上游工作流的调用依赖，不引入固定编排、模型调度或强制多 Agent。
 
 ## 一键安装
 

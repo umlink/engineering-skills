@@ -1,6 +1,6 @@
 # Engineering Skills
 
-English excerpts from [Lauren Tan’s pstack 0.15.51](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) for Claude Code and Codex. The seven `eng-*` names are local installation aliases. [Source map](SOURCES.md) links each description and passage to its original lines.
+English excerpts from [Lauren Tan’s pstack 0.15.51](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) for Claude Code and Codex. The seven `eng-*` names are local installation aliases. [Source map](SOURCES.md) distinguishes upstream excerpts from the local adaptations for standalone use.
 
 [中文](README.md) · [Verification](tests/scenarios.md) · [Upstream MIT](skills/eng-correct/LICENSE) · [Repository MIT](LICENSE)
 
@@ -9,14 +9,14 @@ English excerpts from [Lauren Tan’s pstack 0.15.51](https://github.com/cursor/
 | [eng-requirements](skills/eng-requirements/SKILL.md) | in-your-own-words · sharpen |
 | [eng-criteria](skills/eng-criteria/SKILL.md) | Word the prompt · Phase A: Frame |
 | [eng-decide](skills/eng-decide/SKILL.md) | Exhaust the Design Space · Prototype |
-| [eng-build](skills/eng-build/SKILL.md) | Core · Model the Domain · Boundary Discipline · Type System Discipline and related principles |
+| [eng-build](skills/eng-build/SKILL.md) | Core · Architect · Fix Root Causes · Model the Domain and related principles |
 | [eng-review](skills/eng-review/SKILL.md) | Interrogate · in-your-own-words |
 | [eng-verify](skills/eng-verify/SKILL.md) | Prove It Works · Test Behavior, Not Implementation · Explain the Number |
 | [eng-correct](skills/eng-correct/SKILL.md) | Correct |
 
-**Invocation** — Claude Code and Codex can select the first six skills automatically. You can also request them by name. Only `eng-correct` requires explicit invocation. Read `Correct` before use. It calls for repository changes, one commit per mistake class, CI checks and a rule table in the agent instruction file.
+**Invocation** — Claude Code and Codex can select the first six skills automatically. You can also request them by name. Only `eng-correct` requires explicit invocation. Read `Correct` before use. It describes repository changes, one commit per mistake class, CI checks and a rule table in the agent instruction file. Explicit invocation does not expand the task’s authorization to edit, commit or push.
 
-This independent selection retains references to upstream workflows such as Feature, architect, arena and control. It does not bundle those tools or Cursor orchestration. The minimal install selects three local aliases. This upstream revision has no skills named `design-principles`, `project-goals` or `empirical-research`.
+Each skill works independently. Local wording adaptations remove dependencies on unbundled workflows without adding fixed orchestration, model routing or mandatory multi-agent review. The minimal install selects three local aliases. This upstream revision has no skills named `design-principles`, `project-goals` or `empirical-research`.
 
 ## Install
 

@@ -4,6 +4,10 @@ description: "Find the mistakes agents keep repeating in this repo and make each
 disable-model-invocation: true
 ---
 
+## Standalone use (local adaptation)
+
+Explicit invocation is not permission to modify, commit, push, or trigger remote CI. For an analysis-only request, report the evidence and proposed enforcement without writing files. Make only authorized changes, run available checks safely, and commit or push only if separately authorized by the task. Report missing historical evidence or CI access rather than inventing it.
+
 # Correct
 
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.

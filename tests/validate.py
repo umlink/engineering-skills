@@ -10,13 +10,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check_links(doc, text):
+def check_links(doc, text, root=ROOT):
     for link in re.findall(r'\]\(([^)]+)\)', text):
         url = urlsplit(link)
         if url.scheme or not url.path:
             continue
         target = (doc.parent / unquote(url.path)).resolve()
-        if ROOT not in target.parents or not target.is_file():
+        if root not in target.parents or not target.is_file():
             raise ValueError(f'{doc}: broken local link {link}')
 
 
@@ -46,7 +46,8 @@ def read_skill(doc):
     body = re.sub(r'<!--.*?-->', '', parts[2], flags=re.S)
     if not any(line.strip() and not line.lstrip().startswith('#') for line in body.splitlines()):
         raise ValueError(f'{doc}: missing instructions')
-    check_links(doc, text)
+    # A skill must still resolve its references when it is the only installed package.
+    check_links(doc, text, doc.parent)
     return name
 
 
@@ -67,6 +68,9 @@ def main():
         if not folder.is_dir():
             continue
         name = read_skill(folder / 'SKILL.md')
+        for reference in folder.rglob('*.md'):
+            if reference.name != 'SKILL.md':
+                check_links(reference, reference.read_text(encoding='utf-8'), folder)
         if name in skills:
             raise ValueError(f'{folder}: duplicate name {name}')
         skills[name] = folder
@@ -77,7 +81,7 @@ def main():
             raise ValueError(f'{folder}: expected directory name {name}')
     for guide in ('README.md', 'README.en.md'):
         check_guide(ROOT / guide, sorted(skills))
-    print(f'PASS {len(skills)} skills, local links, guides and removal commands')
+    print(f'PASS {len(skills)} skills, self-contained links, guides and removal commands')
 
 
 if __name__ == '__main__':
