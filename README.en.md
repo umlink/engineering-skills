@@ -4,7 +4,21 @@ Independent skills for Claude Code and Codex. The same Markdown files work in bo
 
 ## Install
 
-Use Node.js, npm and Git. Choose one scope. Back up any local skills with matching names before installing. The [Skills CLI](https://github.com/vercel-labs/skills) version is pinned. The content follows the default branch.
+Use Node.js, npm and Git. Choose the minimal or full set and one scope. Back up any local skills with matching names before installing. The [Skills CLI](https://github.com/vercel-labs/skills) version is pinned. The content follows the default branch.
+
+### Minimal install · 3 skills
+
+From your project root, run the following command. Replace `-p` with `-g` for a personal install.
+
+```sh
+npx --yes skills@1.13.1 add umlink/engineering-skills -p -a claude-code codex -s eng-criteria eng-decide eng-verify --copy -y --no-telemetry
+```
+
+Inspired by [Lauren Tan’s three capabilities](https://x.com/poteto/status/2137630422595231887), this selection combines design principles and project goals in `eng-criteria`. Use `eng-decide` to test a proposal cheaply and `eng-verify` to check the result against the original criteria. Keep agreed rules and metrics in existing project guidance. Each skill can run alone.
+
+Selective installation leaves other skills in place. To switch from the full set, remove it at the same scope first.
+
+### Full install · 7 skills
 
 **Current project** — run from the project root.
 
@@ -22,7 +36,7 @@ The CLI copies files to `.claude/skills/` and `.agents/skills/` under the projec
 
 ## Try a request
 
-Start a fresh session. Describe your task or explicitly select a skill with `/eng-requirements` in Claude Code or `$eng-requirements` in Codex CLI or IDE. Automatic selection depends on the client and model.
+Start a fresh session. Describe your task or explicitly select a skill with `/eng-decide` in Claude Code or `$eng-decide` in Codex CLI or IDE. Automatic selection depends on the client and model.
 
 | Skill | Example request | Look for |
 |---|---|---|

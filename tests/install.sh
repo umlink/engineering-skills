@@ -43,10 +43,11 @@ check_set() {
 
 check_target() {
   local dest="$1" other="$2" client name
+  shift 2
   for client in "${clients[@]}"; do
-    check_set "$dest" "$client" "${names[@]}"
+    check_set "$dest" "$client" "$@"
     check_set "$other" "$client"
-    for name in "${names[@]}"; do
+    for name in "$@"; do
       diff -r "$root/skills/$name" "$dest/$client/skills/$name"
     done
   done
@@ -59,13 +60,16 @@ for scope in -p -g; do
   fi
   for attempt in 1 2; do
     "${cli[@]}" add "$source_dir" "$scope" -a claude-code codex --copy -y --no-telemetry
-    check_target "$dest" "$other"
+    check_target "$dest" "$other" "${names[@]}"
   done
   "${cli[@]}" "${remove[@]}" "${names[@]}" -a claude-code codex -y
-  for client in "${clients[@]}"; do
-    check_set "$dest" "$client"
-  done
-  echo "PASS $scope install, repeat, isolation, removal"
+  check_target "$dest" "$other"
+  core=(eng-criteria eng-decide eng-verify)
+  "${cli[@]}" add "$source_dir" "$scope" -a claude-code codex -s "${core[@]}" --copy -y --no-telemetry
+  check_target "$dest" "$other" "${core[@]}"
+  "${cli[@]}" "${remove[@]}" "${core[@]}" -a claude-code codex -y
+  check_target "$dest" "$other"
+  echo "PASS $scope full and minimal install, repeat, isolation, removal"
 done
 
 "${cli[@]}" add "$source_dir" -p -a codex -s eng-review --copy -y --no-telemetry

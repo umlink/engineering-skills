@@ -5,7 +5,7 @@ description: Verify a fix, investigate a reproducible defect, or validate a rele
 
 # Check what the user will observe
 
-Translate the claim into an observable pass condition and a failure witness. Match the original boundary, input, environment and concurrency level. A mocked handler does not exercise a multi-instance retry. State what a cheaper proxy can establish if the real surface is unavailable.
+Use the agreed project goal, original workload and guardrails when available. Translate the claim into an observable pass condition and a failure witness. If the result challenges the target, flag that separately without moving the threshold. Match the original boundary, input, environment and concurrency level. A mocked handler does not exercise a multi-instance retry. State what a cheaper proxy can establish if the real surface is unavailable.
 
 For a defect, capture the failing behavior before editing if feasible. If already fixed, use a safe isolated baseline or a negative control. Never reset a user's worktree to recover a failure. Trace the mechanism before changing code. Only fix when authorized. In verification-only work preserve the implementation.
 
