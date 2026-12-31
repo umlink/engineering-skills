@@ -1,16 +1,26 @@
 ---
 name: eng-decide
-description: Choose between engineering alternatives or assess whether an investment is justified (技术选型、方案取舍、是否值得引入). Use for a pending decision, not general explanations or routine implementation.
+description: "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing."
+disable-model-invocation: true
 ---
 
-# Test the reason for a change
+# Exhaust the Design Space
 
-Name the decision and the outcome that justifies its cost. Read the relevant project principles, goals and prior decisions. Name the binding constraint or missing target. Distinguish a requested outcome from a suggested mechanism, and respect choices the user already made.
+Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.
 
-Keep doing nothing as a candidate. Compare the simplest viable options under the same workload and constraints. For a costly architectural fork, prototype only the disputed behavior. Identify the assumption most likely to reverse the recommendation. Before measuring, set a decision threshold, a regression limit and an acceptable noise level. Do not invent business targets. A binding constraint can settle the choice without a benchmark.
+It also applies to product design decisions where user experience depends on feel, not logic.
 
-Start with existing traces, queries, tests, or measurements. Run the cheapest discriminating check within scope. Keep any prototype isolated. Do not implement a proposal, call a paid service, or mutate shared state on the strength of a request for advice.
+### Prototype
 
-If two approaches fail on the same premise, test that premise directly. If the observed effect falls within the noise, call the evidence insufficient. A slow request alone does not establish that adding a cache will help. If local data is absent, specify one measurement that would separate the causes and give conditional advice.
+**You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
 
-Lead with a verdict in the user's language. Adopt, adapt, reject, identify a human trade-off or report insufficient evidence. Give the deciding observation, reproduction steps, downside and reversal condition. Separate measurements from inference. Stop once further exploration would not change the decision. Leave no research file unless requested.
+The one playbook where the Laziness Protocol's "smallest change" and the verification bar invert. Speed over polish, code quality does not matter, no planning. The rigor is in picking the right design cheaply. Propose variations the user didn't ask for, throw an approach away and try another.
+
+1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or for an empirical fork which behavior, timing, or approach. No decision means no prototype. Route to Feature.
+2. Gather references when the design space is open. Search for prior art, summarize a moodboard of themes, palettes, and layouts, let the user pick directions before building. Skip when the direction is set.
+3. Build throwaway in an isolated scratch dir, separate from production source. For a visual decision, vanilla HTML/CSS/JS or the lightest stack that renders the idea, CDN deps, a dev server with hot reload. For a behavioral or timing decision, the smallest script that exercises the question. No production framework, no tests, no abstractions.
+4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. This is the **exhaust-the-design-space** principle skill made cheap.
+5. Verify on the matching surface. For a visual decision, screenshot each variant via the control skill and drive the interaction. For a behavioral or timing decision, observe the thing you are deciding by logging the timing, printing the output, or watching the render. The observation is the test here, not an assertion.
+6. Present alternatives, tradeoffs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to **Feature** (or `architect` for the shape) for the real build.
+
+**Reply:** the variants explored, the evidence (screenshots for a visual decision, the observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.

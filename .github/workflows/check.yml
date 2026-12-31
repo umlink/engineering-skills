@@ -18,3 +18,11 @@ jobs:
       - run: python3 -m pip install PyYAML==6.0.3
       - run: python3 tests/validate.py
       - run: bash tests/install.sh
+      - uses: actions/checkout@v4
+        with:
+          repository: cursor/plugins
+          ref: 6806285baa693aa11896f68bdb1b9d12d54ff779
+          path: upstream
+          sparse-checkout: pstack
+          persist-credentials: false
+      - run: python3 tests/upstream.py upstream

@@ -1,71 +1,58 @@
 # Engineering Skills
 
-Independent skills for Claude Code and Codex. The same Markdown files work in both clients. [中文](README.md) · [MIT](LICENSE)
+English excerpts from [Lauren Tan’s pstack 0.15.51](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) for Claude Code and Codex. The seven `eng-*` names are local installation aliases. [Source map](SOURCES.md) links each description and passage to its original lines.
+
+[中文](README.md) · [Verification](tests/scenarios.md) · [Upstream MIT](skills/eng-correct/LICENSE) · [Repository MIT](LICENSE)
+
+| Local alias | Upstream selection |
+|---|---|
+| [eng-requirements](skills/eng-requirements/SKILL.md) | in-your-own-words · sharpen |
+| [eng-criteria](skills/eng-criteria/SKILL.md) | Word the prompt · Phase A: Frame |
+| [eng-decide](skills/eng-decide/SKILL.md) | Exhaust the Design Space · Prototype |
+| [eng-build](skills/eng-build/SKILL.md) | Core · Model the Domain · Boundary Discipline · Type System Discipline and related principles |
+| [eng-review](skills/eng-review/SKILL.md) | Interrogate · in-your-own-words |
+| [eng-verify](skills/eng-verify/SKILL.md) | Prove It Works · Test Behavior, Not Implementation · Explain the Number |
+| [eng-correct](skills/eng-correct/SKILL.md) | Correct |
+
+**Upgrading** — Invoke skills explicitly. Read `Correct` before use. It calls for repository changes, one commit per mistake class, CI checks and a rule table in the agent instruction file.
+
+This independent selection retains references to upstream workflows such as Feature, architect, arena and control. It does not bundle those tools or Cursor orchestration. The minimal install selects three local aliases. This upstream revision has no skills named `design-principles`, `project-goals` or `empirical-research`.
 
 ## Install
 
-Use Node.js, npm and Git. Choose the minimal or full set and one scope. Back up any local skills with matching names before installing. The [Skills CLI](https://github.com/vercel-labs/skills) version is pinned. The content follows the default branch.
+Use Node.js, npm and Git. Choose one command. Back up local changes to skills with matching names.
 
-### Minimal install · 3 skills
-
-From your project root, run the following command. Replace `-p` with `-g` for a personal install.
+**Minimal, current project** — switch `-p` to `-g` for personal use.
 
 ```sh
 npx --yes skills@1.13.1 add umlink/engineering-skills -p -a claude-code codex -s eng-criteria eng-decide eng-verify --copy -y --no-telemetry
 ```
 
-Inspired by [Lauren Tan’s three capabilities](https://x.com/poteto/status/2137630422595231887), this selection combines design principles and project goals in `eng-criteria`. Use `eng-decide` to test a proposal cheaply and `eng-verify` to check the result against the original criteria. Keep agreed rules and metrics in existing project guidance. Each skill can run alone.
-
-Selective installation leaves other skills in place. To switch from the full set, remove it at the same scope first.
-
-### Full install · 7 skills
-
-**Current project** — run from the project root.
+**Full, current project**
 
 ```sh
 npx --yes skills@1.13.1 add umlink/engineering-skills -p -a claude-code codex --copy -y --no-telemetry
 ```
 
-**Personal** — available across projects.
+**Full, personal**
 
 ```sh
 npx --yes skills@1.13.1 add umlink/engineering-skills -g -a claude-code codex --copy -y --no-telemetry
 ```
 
-The CLI copies files to `.claude/skills/` and `.agents/skills/` under the project or your home directory and manages lockfiles. It leaves project guidance and model settings alone. Keep just one agent name after `-a` for a single client. Add `-s eng-review` for a single skill. To install a reviewed revision, substitute its absolute checkout path for the repository name.
+The [Skills CLI](https://github.com/vercel-labs/skills) copies files into `.claude/skills/` and `.agents/skills/` under the project or home directory and manages lockfiles. Keep one name after `-a` for a single client. Add `-s eng-review` to a full command for one skill. For a fixed revision, substitute its absolute checkout path for the repository name.
 
-## Try a request
+## Use
 
-Start a fresh session. Describe your task or explicitly select a skill with `/eng-decide` in Claude Code or `$eng-decide` in Codex CLI or IDE. Automatic selection depends on the client and model.
+Open a fresh session. Both installation sets include these commands.
 
-| Skill | Example request | Look for |
-|---|---|---|
-| [eng-requirements](skills/eng-requirements/SKILL.md) | Define what order cancellation means. No edits. | A payment racing cancellation exposes a policy decision. |
-| [eng-criteria](skills/eng-criteria/SKILL.md) | Specify what optional means for every adapter. | A negative test that boots without the vendor SDK. |
-| [eng-decide](skills/eng-decide/SKILL.md) | Should we cache this query? | Evidence that could rule out the cache. |
-| [eng-build](skills/eng-build/SKILL.md) | Implement settlement with retried payments. | Valid states and independently checked changes. |
-| [eng-review](skills/eng-review/SKILL.md) | Review this tenant lookup diff. | A caller, a reachable failure and its code location. |
-| [eng-verify](skills/eng-verify/SKILL.md) | Verify retries across two instances. | One durable effect and a successful response, or a clear gap. |
-| [eng-correct](skills/eng-correct/SKILL.md) | We keep missing labels for new states. Prevent a recurrence. | A check that rejects the old mistake and accepts a valid change. |
+- Claude Code — `/eng-verify Check the CSV export fix and show the actual output.`
+- Codex CLI or IDE — `$eng-verify Check the CSV export fix and show the actual output.`
 
-Use the smallest skill that changes the outcome. Routine edits need none. These instructions do not grant tool permissions. Use eng-verify for a single defect and eng-correct for a recurring class of mistakes.
+## Update and remove
 
-## Maintenance
-
-Review local changes before rerunning the install command to update. For global removal add `-g` to this command.
+Rerun the install command to update. Selective installation leaves other skills in place. Remove the previous set before switching scope or moving to the minimal set. Add `-g` for personal removal. For the minimal set keep only the three installed names.
 
 ```sh
 npx --yes skills@1.13.1 remove eng-requirements eng-criteria eng-decide eng-build eng-review eng-verify eng-correct -a claude-code codex -y
 ```
-
-Contributors can run the same checks as CI. Python and PyYAML are only needed for validation. Use a virtual environment.
-
-```sh
-python3 -m pip install PyYAML==6.0.3
-python3 tests/validate.py
-bash tests/install.sh
-```
-
-These check metadata, instruction presence, links, both guides, and installation and removal in isolated directories. Evaluate behavior separately with the [test cases](tests/scenarios.md). No claim of improved accuracy follows from successful installation.
-
-Independently written, inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [post on agent decisions](https://x.com/poteto/status/2137630422595231887). No affiliation. See the [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://developers.openai.com/codex/skills) documentation.

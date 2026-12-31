@@ -1,16 +1,21 @@
 ---
 name: eng-review
-description: Review a diff, module, or architecture for concrete defects and unjustified complexity (代码审查、架构评审、过度设计). Use for requested critique, not ordinary coding or a request to run acceptance checks.
+description: "Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes."
+disable-model-invocation: true
 ---
 
-# Review a claim against its callers
+# Interrogate
 
-Identify the review boundary. For a diff, establish the intended base and distinguish introduced problems from pre-existing ones. For an architecture review, trace a representative change across modules and identify which dependencies it actually forces. Stay read-only for review-only requests. Do not post comments or change branches.
+Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
 
-Start with the most consequential user-visible failure. Read only the diff and relevant callers first. Expand scope when a dependency changes the verdict. Follow a changed path from an actual caller through state changes to an observable result. Try to refute each candidate finding by checking guards, transactions, types, configuration, and tests where relevant. For stateful code, check illegal transitions, retries and shared ownership. For migrations, check remaining consumers and persisted data. Reproduce disputed behavior in isolation where permitted.
+## Frame
 
-- A defect needs a reachable trigger, a violated expectation, and a consequence. Separate demonstrated failures from reasoned risks. Never report a hypothetical caller as a real one.
-- A simplification needs a concrete cost and a smaller design that preserves the relevant boundary. A single implementation can still isolate an optional dependency. Trace the reader’s path through layers and show which indirection can disappear without exposing an internal dependency.
-- Missing coverage alone is a verification gap. Name the untested behavior and the cheapest distinguishing test.
+The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
 
-Report in the user's language, most consequential finding first. Anchor each in a path and line or symbol. Include how to reproduce or verify the suggested correction. Omit preferences and duplicate symptoms. If nothing survives scrutiny, say what you checked and what remains uncertain.
+Restate in your own words what you think the user's goals are and what problem they're trying to solve.
+
+> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+
+## Verify
+
+Verify each finding per arena Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.

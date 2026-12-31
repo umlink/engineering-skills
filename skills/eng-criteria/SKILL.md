@@ -1,15 +1,33 @@
 ---
 name: eng-criteria
-description: Define or revise enduring project design trade-offs and measurable subsystem goals (项目设计原则、质量目标、模块验收标准). Skip feature requirements and decisions on a single proposal.
+description: "A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec."
+disable-model-invocation: true
 ---
 
-# Make the next decision easier
+# Word the prompt
 
-Read the relevant existing goals, tests, and decision records. For a principle, find a real recurring trade-off. For a subsystem goal, connect it to a user-visible project outcome and flag local metrics that could improve while that outcome worsens. Use the user's language.
+A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
 
-- Express a principle as a choice under a specific conflict. Name what it rules out, why, and what evidence would justify an exception. Drop slogans that allow both alternatives.
-- For each important outcome, give a repeatable check and a failure condition. For a metric, identify the workload, current measurement, target, and a regression to watch. For a property, give an example that must pass and a counterexample that must fail.
-- Label observed behavior, agreed requirements, and proposals separately. A passing test documents current behavior but may encode a bug. Unknown targets stay open. Give the cheapest way to measure missing baselines.
-- Test the draft against one realistic exception. Prefer an existing executable check for enforceable rules. If the rule cannot resolve it, narrow the rule or name the owner's remaining choice.
+## Put in
 
-Return only the rules and checks that affect a decision. Draft in the reply unless asked to persist. When editing, update the existing source of truth and link to executable checks. Do not create parallel policy files or silently turn suggestions into requirements.
+- The goal. Say what is wrong or what the user wants.
+- The done check. It can pass or fail. "Make it better" and a duration are not checks.
+- The proof to show. Ask for the real command output, a video of the flow, the stored value, or a before and after number.
+- What the user already knows. A symptom, a repro step, a log, or a link saves the agent a search.
+- The real constraints. "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
+
+## Leave out
+
+- The how. Say what to achieve, and leave the agent room to find a better way.
+- A list of skills or steps. A hand-written order drops or reorders steps the playbook keeps. Name a skill only to override one choice.
+- The user's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+
+## Phase A: Frame
+
+Ground first, then commit. Don't start the run until you can state:
+
+- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill).
+- Scope, quantified: rough units and effort, plus the blockers grounding surfaced.
+- The rigor level, biased high. One-way doors and high blast radius get more. Reversible low-stakes steps get less. Rigor is gates and artifacts, not "try harder".
+
+Present the framing and tradeoffs before committing to a long run. Reversible work proceeds (the **never-block-on-the-human** principle skill), but a multi-hour run earns one checkpoint.

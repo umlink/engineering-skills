@@ -1,22 +1,32 @@
 ---
 name: eng-correct
-description: Prevent a recurring engineering mistake or encode a requested invariant into the project (反复犯错、长期纠偏、自动化约束). Skip isolated bug fixes, ordinary feedback and style preferences.
+description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you."
+disable-model-invocation: true
 ---
 
-# Make the mistake observable
+# Correct
 
-Find the smallest real example of the failure and a valid near-neighbor. Check the correction history or supplied examples. State the invariant they support. If incidents differ, do not invent a shared rule.
+The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 
-Trace how the mistake reached users. Prefer the first affordable intervention that closes that path.
+Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
 
-1. Remove the competing source of truth or route writes through one owner.
-2. Express the invariant in a type, schema or existing constraint.
-3. If it is statically detectable, use the existing checker with an actionable diagnostic.
-4. For runtime behavior, add a focused regression at the boundary where the issue escaped.
-5. Keep a short example in guidance only for the judgment that cannot be enforced.
+## Find the mistake classes
 
-Stop when one mechanism suffices. Check for existing enforcement that simply did not run. Avoid a new framework or a blanket restriction for one local exception.
+First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
 
-Replay the actual mistake in an isolated fixture or disposable copy. Show that the intended check catches it for the right reason and accepts the valid case. Confirm the normal development or CI path runs the check. Never damage the working copy to demonstrate failure.
+## Fix each class at the highest level that works
 
-For advice only, give the proposed change and a falsifiable replay plan without editing files. When authorized to implement, report the enforcement point, observed results and remaining gaps. Label any unrun check.
+1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
+2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
+3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
+4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+
+## Fix and prove
+
+Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
+
+## Keep the rule table
+
+Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+
+**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
