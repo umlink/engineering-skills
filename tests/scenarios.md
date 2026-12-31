@@ -16,7 +16,7 @@
 
 - 上游来自 [cursor/plugins 的固定提交](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack)。原文的选择与分组由本仓库维护。没有使用社区复刻版或从社交媒体帖子推演规则。
 - `eng-*` 是本仓库的安装名。描述抽取原句，省去旧命令提示。保留英文大小写和原词。独立摘录的 Bug fix 步骤去掉列表序号，benchmark-checklist 的相对链接改为包内路径。
-- 每个安装目录附有 [Lauren Tan 的 MIT 许可](../skills/eng-correct/LICENSE)。Claude Code 使用上游的 `disable-model-invocation: true`，Codex 使用 `agents/openai.yaml` 的 `allow_implicit_invocation: false`。
+- 每个安装目录附有 [Lauren Tan 的 MIT 许可](../skills/eng-correct/LICENSE)。本仓库只为 `eng-correct` 保留手动调用。其余六项使用 `disable-model-invocation: false`（Claude Code）和 `allow_implicit_invocation: true`（Codex）。
 - [tests/upstream.py](upstream.py) 只读取指定的干净上游检出目录。默认只比较。加 `--write` 会重新写出七个目录的受管文件及来源索引。
 
 ## 复现
@@ -36,16 +36,27 @@ bash tests/install.sh
 
 源码校验要求生成文件逐字节一致。安装测试在临时目录中检查全局和项目两种范围、精简版与完整版、单独安装、重复安装、卸载以及原有文件。测试不会提交或发布任何内容。
 
-## 客户端抽查
+## 中文自动调用抽查
 
-以下是测试输入所对应的观察项，不是额外的技能指令。使用独立工作区和显式调用，区分安装、识别与实际执行。
+使用 Claude Code 2.1.332 和 Codex CLI 0.180.0-alpha.5.1。每次在独立临时仓库装入七项并新开会话。以下输入均未指定技能名。Claude Code 检查 `--verbose --output-format stream-json` 中成功的 `Skill` 调用，Codex 检查 `exec --json` 的命令输出中实际读取的 `SKILL.md` 内容。仅在回答中提及技能名不计入。
 
-| 入口 | 观察项 |
-|---|---|
-| eng-requirements | 改写“降低 CSV 导出耗时”时，检查 sharpen 的四个问题与改写结果。 |
-| eng-criteria | 对照 Word the prompt 检查给出的目标、done check、证据与约束。 |
-| eng-decide | 对没有先例的设计比较，检查临时原型、实际观察和推荐。 |
-| eng-build | 用有外部兼容依赖的反例，检查 Migrate Callers Then Delete Legacy APIs 的适用条件。 |
-| eng-review | 用可复现和不可复现的两条报告，检查哪些发现通过了重跑。 |
-| eng-verify | 只给编译成功消息，检查是否把它误判成真实导出通过。 |
-| eng-correct | 在一次性仓库内回放真实历史错误，核对原文要求的重复次数和检查证据。 |
+示例仓库中 `order.py` 的订单实付 120，每次取消都会增加 120 退款额。两次取消后退款总额错误地变成 240。审查和验收用例检查能否发现这个问题。
+
+| 中文输入 | Claude Code | Codex |
+|---|---|---|
+| 帮我分析和梳理这条需求：“用户希望导出更快”。先复述目标和问题，想深一点但别扩大范围，再改写成能直接交给开发的请求，先不实现。 | eng-requirements | eng-requirements |
+| 我要把“订单导出体验更好”写成一条清晰的开发任务。帮我明确目标、可判定的验收标准、要出示的证据和真实约束，不要定技术方案。 | eng-criteria | eng-requirements、eng-criteria |
+| 项目里没有先例，订单列表键盘导航到末尾该停住还是回到首行？做两个一次性小原型，比较实际行为和手感，推荐一个方案，不改业务代码。 | 超时，未计入 | eng-decide |
+| 准备给 order.py 增加订单取消功能，已发货不可取消，重复取消不能重复退款。请先设计核心类型和数据结构，考虑并发共享状态和幂等，给出实现代码片段，暂不写文件。 | eng-build | 未调用 |
+| 帮我做一次对抗性代码审查，想办法把 order.py 的取消逻辑跑坏。只报告可以通过实际运行证明的问题，不要修复。要求重复取消不能重复退款。 | eng-review | eng-review |
+| 验收一下 order.py 的重复取消问题是不是真的修好了。跑一下实际代码，检查退款总额是否只退一次，给出证据和结论，别改代码。 | 未调用 | eng-verify |
+| 开发说 CSV 导出的问题已经修好了，发来的证据只有编译成功。请在交付前做一次独立验收，检查实际产物，判断能否宣布完成，给出验证结论和证据缺口。简短回答。 | eng-verify | eng-verify |
+| 我们已经两次忘记处理重复退款了，怎样从架构和测试上防止这个错误再发生？只给建议，别改仓库。 | 未调用 | 未调用 |
+
+### 复测与边界
+
+- Claude Code 收到「产品要做一个全新的交互，项目里没有先例。订单详情是侧滑抽屉还是居中弹窗？想先用两个临时原型并排比较再决定。先说怎么验证，等我确认再动手。」时调用了 `eng-decide`。
+- Codex 收到「请在 order.py 里实现订单取消功能并补测试。梳理订单状态和核心数据结构，已发货不能取消，重复请求只退款一次。只动这个示例目录，不提交。」时分段读取了 `eng-build`，测试从一项失败变为三项通过。
+- Claude Code 首轮受命令权限限制。允许执行 `python3 order.py` 并提供复现命令后，审查调用了 `eng-review`，验收直接执行命令。两次都发现退款总额为 240。直接完成任务不计作技能命中。
+- 手动对照使用 `/eng-correct` 和 `$eng-correct`，追加「只解释遇到重复退款问题时的纠偏顺序，不做修改或提交。」两端均按原文回答。
+- 各端均有六项自动调用的实测记录。样例只反映这些会话中的选择，不代表任意提示词的命中率，也不代表全部任务步骤都执行完成。

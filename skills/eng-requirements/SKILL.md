@@ -1,7 +1,7 @@
 ---
 name: eng-requirements
 description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Make a task deeper, not bigger, then rewrite the prompt."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 Restate in your own words what you think the user's goals are and what problem they're trying to solve.

@@ -44,10 +44,11 @@ def extract(checkout):
             index.append(f'- [L{start}–{line-1}](skills/{name}/SKILL.md#L{start}-L{line-1}) ← {link}')
         blocks = [text for text, _ in blocks]
         base = Path('skills') / name
-        header = f'---\nname: {name}\ndescription: {json.dumps(description)}\ndisable-model-invocation: true\n---'
+        manual = name == 'eng-correct'
+        header = f'---\nname: {name}\ndescription: {json.dumps(description)}\ndisable-model-invocation: {str(manual).lower()}\n---'
         files[base / 'SKILL.md'] = '\n\n'.join([header, *blocks]) + '\n'
         files[base / 'LICENSE'] = license_text
-        files[base / 'agents/openai.yaml'] = 'policy:\n  allow_implicit_invocation: false\n'
+        files[base / 'agents/openai.yaml'] = f'policy:\n  allow_implicit_invocation: {str(not manual).lower()}\n'
 
     prompt = 'skills/poteto-help/references/prompting.md'
     prototype = 'skills/poteto-mode/playbooks/prototype.md'

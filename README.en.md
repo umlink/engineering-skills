@@ -14,7 +14,7 @@ English excerpts from [Lauren Tan’s pstack 0.15.51](https://github.com/cursor/
 | [eng-verify](skills/eng-verify/SKILL.md) | Prove It Works · Test Behavior, Not Implementation · Explain the Number |
 | [eng-correct](skills/eng-correct/SKILL.md) | Correct |
 
-**Upgrading** — Invoke skills explicitly. Read `Correct` before use. It calls for repository changes, one commit per mistake class, CI checks and a rule table in the agent instruction file.
+**Invocation** — Claude Code and Codex can select the first six skills automatically. You can also request them by name. Only `eng-correct` requires explicit invocation. Read `Correct` before use. It calls for repository changes, one commit per mistake class, CI checks and a rule table in the agent instruction file.
 
 This independent selection retains references to upstream workflows such as Feature, architect, arena and control. It does not bundle those tools or Cursor orchestration. The minimal install selects three local aliases. This upstream revision has no skills named `design-principles`, `project-goals` or `empirical-research`.
 
@@ -44,10 +44,12 @@ The [Skills CLI](https://github.com/vercel-labs/skills) copies files into `.clau
 
 ## Use
 
-Open a fresh session. Both installation sets include these commands.
+After installing or updating, open a fresh session and describe the task. For example, “The CSV export fix compiled. Check the actual output and decide whether we can call it done.” Skill selection depends on the model and prompt. To request a specific skill, both installation sets support these commands.
 
 - Claude Code — `/eng-verify Check the CSV export fix and show the actual output.`
 - Codex CLI or IDE — `$eng-verify Check the CSV export fix and show the actual output.`
+
+With the full set, invoke `eng-correct` using `/eng-correct` in Claude Code or `$eng-correct` in Codex.
 
 ## Update and remove
 

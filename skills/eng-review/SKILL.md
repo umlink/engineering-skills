@@ -1,7 +1,7 @@
 ---
 name: eng-review
 description: "Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Interrogate

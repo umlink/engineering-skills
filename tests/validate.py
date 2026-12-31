@@ -34,6 +34,15 @@ def read_skill(doc):
     description = data.get('description')
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         raise ValueError(f'{doc}: missing or invalid description')
+    manual = name == 'eng-correct'
+    if data.get('disable-model-invocation') is not manual:
+        raise ValueError(f'{doc}: wrong Claude Code invocation policy')
+    config = doc.parent / 'agents' / 'openai.yaml'
+    settings = yaml.safe_load(config.read_text(encoding='utf-8'))
+    policy = settings.get('policy') if isinstance(settings, dict) else None
+    automatic = not manual
+    if not isinstance(policy, dict) or policy.get('allow_implicit_invocation') is not automatic:
+        raise ValueError(f'{config}: wrong Codex invocation policy')
     body = re.sub(r'<!--.*?-->', '', parts[2], flags=re.S)
     if not any(line.strip() and not line.lstrip().startswith('#') for line in body.splitlines()):
         raise ValueError(f'{doc}: missing instructions')

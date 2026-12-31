@@ -16,7 +16,7 @@
 | [eng-verify](skills/eng-verify/SKILL.md) | Prove It Works · Test Behavior, Not Implementation · Explain the Number | 核对真实产物，复验原始场景，检查测量数据 |
 | [eng-correct](skills/eng-correct/SKILL.md) | Correct | 从真实重复错误出发，按原文顺序落实约束并回放 |
 
-**升级须知**　当前版本采用显式调用。原文中的 `Correct` 包含修改代码、按错误类别提交、运行 CI 和维护指令文件中的规则表。调用前请确认任务范围。安装本身只复制文件并管理锁文件。
+**调用方式**　前六个技能可由 Claude Code 和 Codex 按任务自动选择，也可手动指定。只有 `eng-correct` 需要手动调用。原文中的 `Correct` 包含修改代码、按错误类别提交、运行 CI 和维护指令文件中的规则表。调用前请确认任务范围。安装本身只复制文件并管理锁文件。
 
 精简版由本仓库从七个入口中选出 `eng-criteria`、`eng-decide` 和 `eng-verify`。该版本的上游没有名为 `design-principles`、`project-goals`、`empirical-research` 的技能。选段保留上游对 `Feature`、`architect`、`arena` 和 `control` 等的引用，安装包不附带完整的 Cursor 工作流、模型调度或这些外部工具。
 
@@ -46,10 +46,14 @@ npx --yes skills@1.13.1 add umlink/engineering-skills -g -a claude-code codex --
 
 ## 调用
 
-安装后重新打开会话。两个版本都提供以下入口。
+安装或更新后重新打开会话，直接用中文描述任务即可。例如「开发说 CSV 导出的问题已经修好了，发来的证据只有编译成功。请在交付前做一次独立验收，检查实际产物，判断能否宣布完成。」模型会自行判断是否调用技能，不保证每次都选中同一个。
+
+需要指定技能时，两个版本都支持以下写法。
 
 - Claude Code　`/eng-verify 核对这次 CSV 导出修复，展示实际输出。`
 - Codex CLI 或 IDE　`$eng-verify 核对这次 CSV 导出修复，展示实际输出。`
+
+完整版中，手动调用 `eng-correct` 请使用 `/eng-correct`（Claude Code）或 `$eng-correct`（Codex）。
 
 ## 更新与移除
 

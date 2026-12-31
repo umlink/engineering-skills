@@ -1,7 +1,7 @@
 ---
 name: eng-criteria
 description: "A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Word the prompt
