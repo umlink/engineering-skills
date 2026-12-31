@@ -5,12 +5,12 @@ description: Choose between engineering alternatives or assess whether an invest
 
 # Test the reason for a change
 
-Name the decision and the outcome that justifies its cost. Check the project's real constraints. Distinguish a requested outcome from a suggested mechanism, and respect choices the user already made.
+Name the decision and the outcome that justifies its cost. Read the relevant project principles, goals and prior decisions. Name the binding constraint or missing target. Distinguish a requested outcome from a suggested mechanism, and respect choices the user already made.
 
-Compare the current approach and the smallest credible alternative under the same workload and constraints. Identify the assumption most likely to reverse the recommendation. State what observation would change your mind before measuring. A binding constraint can settle the choice without a benchmark.
+Keep doing nothing as a candidate. Compare the simplest viable options under the same workload and constraints. For a costly architectural fork, prototype only the disputed behavior. Identify the assumption most likely to reverse the recommendation. Before measuring, set a decision threshold, a regression limit and an acceptable noise level. Do not invent business targets. A binding constraint can settle the choice without a benchmark.
 
 Start with existing traces, queries, tests, or measurements. Run the cheapest discriminating check within scope. Keep any prototype isolated. Do not implement a proposal, call a paid service, or mutate shared state on the strength of a request for advice.
 
-If the data cannot distinguish the options, bound the uncertainty. A slow request alone does not establish that adding a cache will help. If local data is absent, specify one measurement that would separate the causes and give conditional advice.
+If two approaches fail on the same premise, test that premise directly. If the observed effect falls within the noise, call the evidence insufficient. A slow request alone does not establish that adding a cache will help. If local data is absent, specify one measurement that would separate the causes and give conditional advice.
 
-Lead with the recommendation in the user's language. Include the deciding evidence, the cost or downside, and what would reverse it. Mark estimates. Stop once further exploration would not change the decision. Leave no research file unless requested.
+Lead with a verdict in the user's language. Adopt, adapt, reject, identify a human trade-off or report insufficient evidence. Give the deciding observation, reproduction steps, downside and reversal condition. Separate measurements from inference. Stop once further exploration would not change the decision. Leave no research file unless requested.

@@ -9,7 +9,9 @@ Translate the claim into an observable pass condition and a failure witness. Mat
 
 For a defect, capture the failing behavior before editing if feasible. If already fixed, use a safe isolated baseline or a negative control. Never reset a user's worktree to recover a failure. Trace the mechanism before changing code. Only fix when authorized. In verification-only work preserve the implementation.
 
-Use the smallest check that distinguishes a genuine fix from a false pass. Repeat it against the candidate. A request for exactly one write must check the persisted count and successful response, since dropping all requests also prevents duplicates. For performance, hold input, warm-up and environment constant, report sample size and spread, and check for shifted costs.
+Use the smallest check that distinguishes a genuine fix from a false pass. Repeat it against the candidate. A request for exactly one write must check the persisted count and successful response, since dropping all requests also prevents duplicates.
+
+For performance claims, fix the decision threshold and workload before the run. Keep warm-up and environment comparable. Check equivalent outputs, successful work counts, cache state and shifted costs. Report sample size and spread. Treat an effect smaller than run-to-run variation as inconclusive. Use a profile or counters to name the limiting resource, otherwise leave the cause open.
 
 Use disposable fixtures. A verification request does not authorize a deployment, production traffic, or writes to shared data. If a check is blocked, try independent safe checks and name the missing evidence.
 

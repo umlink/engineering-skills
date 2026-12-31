@@ -1,6 +1,6 @@
 # Engineering Skills
 
-给 Claude Code 和 Codex 的五个工程技能。用同一份 `SKILL.md` 分析需求、定义项目标准、做技术决策、审查代码和验收结果。
+Claude Code 和 Codex 共用的工程技能，覆盖需求分析、项目标准、技术决策、开发、审查、验收和持续纠错。
 
 [English](README.en.md) · [评测用例](tests/scenarios.md) · [MIT](LICENSE)
 
@@ -40,31 +40,42 @@ npx --yes skills@1.13.1 add umlink/engineering-skills -g -a claude-code codex --
 | 支持取消订单，哪些规则还没定？ | [eng-requirements](skills/eng-requirements/SKILL.md) | 角色、状态、业务边界、验收例子和待定选择 |
 | 所有可选模块要遵循什么标准？ | [eng-criteria](skills/eng-criteria/SKILL.md) | 取舍规则、例外、能判失败的检查 |
 | 查询变慢，值得加 Redis 吗？ | [eng-decide](skills/eng-decide/SKILL.md) | 同条件比较、决定性证据、改变建议的条件 |
+| 实现订单支付，处理重复回调 | [eng-build](skills/eng-build/SKILL.md) | 合法状态、最小改动、可独立验证的实现 |
 | 只审查这次订单查询改动 | [eng-review](skills/eng-review/SKILL.md) | 能触发的缺陷、代码位置、影响和验证方式 |
 | 已修复重复扣款，跨实例重试真的安全吗？ | [eng-verify](skills/eng-verify/SKILL.md) | 实际观察、复现步骤、通过或失败及未验证项 |
+| 新增状态时又漏了文案，如何防止再犯？ | [eng-correct](skills/eng-correct/SKILL.md) | 能拦住旧错误、放过合法改动的工程约束 |
 
-五个技能可独立使用。改文案、解释 API、实现清楚的小需求可以直接交给客户端。没有强制串行流程。需要多步工作时，把前一步确认的业务例子作为后续验证输入。代码实现沿用客户端能力和项目规范。
+每个技能都可独立使用。改文案、解释 API、实现清楚的小需求可以直接交给客户端。没有强制串行流程。需要多步工作时，把前一步确认的业务例子作为后续验证输入。只修一次故障时用 `eng-verify` 复现和验收。需要防止一类错误反复出现时用 `eng-correct`。
 
 ### 一个需求如何走到验收
 
 1. **需求阶段**　要求“移出成员后立即禁止访问”。明确工作区权限与匿名分享链接是否受同一条规则约束。已有链接的处理方式尚未决定时，标为待定。
 2. **决策阶段**　如果要求现有会话也立即失效，单靠令牌过期可能不满足要求。先查实际撤权路径，再比较备选方案。
-3. **审查阶段**　沿下载入口检查权限判断，找出绕过检查的真实调用路径。只报告有依据的风险。
-4. **验收阶段**　用移除前取得的会话再次访问，检查已移除成员被拒绝，同时保留成员仍能下载。未决定的匿名链接策略单列。
+3. **实施阶段**　让下载入口复用现有授权判断，先验证移出成员被拒绝，再检查其他成员的访问。
+4. **审查阶段**　沿下载入口检查权限判断，找出绕过检查的真实调用路径。只报告有依据的风险。
+5. **验收阶段**　用移除前取得的会话再次访问，检查已移除成员被拒绝，同时保留成员仍能下载。未决定的匿名链接策略单列。
 
 ## 更新与移除
 
 检查本地修改后，重跑对应的安装命令即可更新。严格复现时检出已审核的提交，把安装命令里的仓库名换成该检出目录的绝对路径。不要同时在两个范围维护同名技能。
 
-移除项目内的五个技能。移除全局版本时加 `-g`。
+移除本项目安装的整套技能。移除全局版本时加 `-g`。
 
 ```sh
-npx --yes skills@1.13.1 remove eng-requirements eng-criteria eng-decide eng-review eng-verify -a claude-code codex -y
+npx --yes skills@1.13.1 remove eng-requirements eng-criteria eng-decide eng-build eng-review eng-verify eng-correct -a claude-code codex -y
 ```
 
 ## 如何判断它有没有用
 
-运行 `bash tests/install.sh`，在隔离目录验证两个范围的安装、重复安装、卸载、单技能选择和已有文件保留。需要 Node.js、npm、Git 和 Bash。安装成功仅证明分发有效。用[行为样例](tests/scenarios.md)对比无技能、自动匹配和显式调用后再评价模型表现。
+在本仓库运行下面的检查。Python 和 PyYAML 仅用于维护者校验，建议使用虚拟环境。
+
+```sh
+python3 -m pip install PyYAML==6.0.3
+python3 tests/validate.py
+bash tests/install.sh
+```
+
+`validate.py` 检查技能元数据、正文是否存在、本地链接、两份文档的技能列表和卸载命令。`install.sh` 使用隔离目录，检查全局与项目安装、重复安装、卸载残留、单技能选择和已有文件保留。两项均不调用模型。用[行为样例](tests/scenarios.md)独立比较原生模型、自动匹配和显式调用，确认实际收益。
 
 ## 设计来源
 

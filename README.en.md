@@ -1,6 +1,6 @@
 # Engineering Skills
 
-Five independent skills for Claude Code and Codex. The same Markdown files work in both clients. [中文](README.md) · [MIT](LICENSE)
+Independent skills for Claude Code and Codex. The same Markdown files work in both clients. [中文](README.md) · [MIT](LICENSE)
 
 ## Install
 
@@ -29,19 +29,29 @@ Start a fresh session. Describe your task or explicitly select a skill with `/en
 | [eng-requirements](skills/eng-requirements/SKILL.md) | Define what order cancellation means. No edits. | A payment racing cancellation exposes a policy decision. |
 | [eng-criteria](skills/eng-criteria/SKILL.md) | Specify what optional means for every adapter. | A negative test that boots without the vendor SDK. |
 | [eng-decide](skills/eng-decide/SKILL.md) | Should we cache this query? | Evidence that could rule out the cache. |
+| [eng-build](skills/eng-build/SKILL.md) | Implement settlement with retried payments. | Valid states and independently checked changes. |
 | [eng-review](skills/eng-review/SKILL.md) | Review this tenant lookup diff. | A caller, a reachable failure and its code location. |
 | [eng-verify](skills/eng-verify/SKILL.md) | Verify retries across two instances. | One durable effect and a successful response, or a clear gap. |
+| [eng-correct](skills/eng-correct/SKILL.md) | We keep missing labels for new states. Prevent a recurrence. | A check that rejects the old mistake and accepts a valid change. |
 
-Use the smallest skill that changes the outcome. Routine edits need none. These instructions do not grant tool permissions. Implementation stays with the host agent and the repository's own conventions.
+Use the smallest skill that changes the outcome. Routine edits need none. These instructions do not grant tool permissions. Use eng-verify for a single defect and eng-correct for a recurring class of mistakes.
 
 ## Maintenance
 
 Review local changes before rerunning the install command to update. For global removal add `-g` to this command.
 
 ```sh
-npx --yes skills@1.13.1 remove eng-requirements eng-criteria eng-decide eng-review eng-verify -a claude-code codex -y
+npx --yes skills@1.13.1 remove eng-requirements eng-criteria eng-decide eng-build eng-review eng-verify eng-correct -a claude-code codex -y
 ```
 
-Run `bash tests/install.sh` for isolated installation checks. Evaluate behavior separately with the [test cases](tests/scenarios.md). No claim of improved accuracy follows from successful installation.
+Contributors can run the same checks as CI. Python and PyYAML are only needed for validation. Use a virtual environment.
+
+```sh
+python3 -m pip install PyYAML==6.0.3
+python3 tests/validate.py
+bash tests/install.sh
+```
+
+These check metadata, instruction presence, links, both guides, and installation and removal in isolated directories. Evaluate behavior separately with the [test cases](tests/scenarios.md). No claim of improved accuracy follows from successful installation.
 
 Independently written, inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [post on agent decisions](https://x.com/poteto/status/2137630422595231887). No affiliation. See the [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://developers.openai.com/codex/skills) documentation.
